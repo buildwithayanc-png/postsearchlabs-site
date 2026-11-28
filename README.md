@@ -24,10 +24,13 @@ Search the HTML files for `TODO(Ayan)`. Each one marks something only the founde
 The logo is the wordmark alone, in Lexend Bold: "PostSearch" in the text colour and "Labs" in blue (`.brand__name` in the header and footer of every page). `og-image.png` carries the same wordmark. The P mark is used only as the icon: `favicon.svg` (the master, orange `#FA4D1E`), `favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` and `logo.png` (used in the schema). The PNG and ICO files are rendered from `favicon.svg`, so change the SVG first and re-render the rest. When you replace an icon file, raise the `?v=` number on the icon links in every page, because browsers keep favicons for a long time.
 
 ## Header and footer
-Every page has the same header and footer. If you change one, change it on all eleven pages (`index`, `services`, `tools`, `why`, `faq`, `about`, `scorecard`, `privacy`, `terms`, `cookies`, `404`). `404.html` uses links that start with `/`.
+Every page has the same header and footer. If you change one, change it on all thirteen pages (`index`, `services`, `tools`, `why`, `faq`, `about`, `scorecard`, `privacy`, `terms`, `cookies`, `refund`, `contact`, `404`). `404.html` uses links that start with `/`.
 
-## Contact email
-No contact email is shown yet, because the domain has no mailbox. Once one works, add it back to the footer (Company column) of all seven pages, the home page final call to action, the About, Privacy and Terms pages, the schema in `index.html` and `about.html` (`"email"`), and `llms.txt`.
+## Contact details
+Contact details live on `contact.html` (linked in every footer under Company): team@postsearchlabs.com, +91 96411 07973 (phone and WhatsApp) and Kolkata, West Bengal 743247, India. The same details appear on `refund.html`, `privacy.html`, `terms.html` and `llms.txt`. The email only works once the domain has a mailbox (MX records); set that up before relying on it. Still to add once the mailbox works: the home page final call to action, the About page and the schema in `index.html` and `about.html` (`"email"`).
+
+## Refunds and payments
+`refund.html` is the refund, cancellation and delivery policy that Razorpay asks for. The ₹99 audit is non-refundable, except for duplicate payments or an audit we cannot deliver. Audit payments run through Razorpay on the separate ads landing page (repo `postsearchlabs-audit`).
 
 ## Changing the design
 After editing `styles.css`, change the `?v=` number on the stylesheet link in every page (for example `styles.css?v=20261201`). Browsers keep the old file for 10 minutes otherwise.
@@ -36,7 +39,7 @@ After editing `styles.css`, change the `?v=` number on the stylesheet link in ev
 The hero video block was removed until there is a real video. `site.js` still supports one: add a `<div class="video" data-video="home">` block back to the hero (see the git history of `index.html`) and paste the link into `VIDEOS.home` in `site.js` (YouTube embed, Vimeo, Loom embed or a direct .mp4 link).
 
 ## Menu
-The ☰ button opens the full menu at every screen width. Links are grouped under Services, Free tools, Learn and Company (`.nav__group` inside `.nav__links`). Every page has the same menu, so add a new link on all eleven pages. `site.js` still contains tab code (`data-tabs`), which no page uses right now.
+The ☰ button opens the full menu at every screen width. Links are grouped under Services, Free tools, Learn and Company (`.nav__group` inside `.nav__links`). Every page has the same menu, so add a new link on all thirteen pages. `site.js` still contains tab code (`data-tabs`), which no page uses right now.
 
 ## Day / night mode
 `theme.js` runs in the `<head>` of every page. The site follows the visitor's device setting until they click the toggle (the sun/moon button in the header, or the "Night mode" row in the phone menu). Their choice is saved in the browser as `psl_theme`. Any element with `data-theme-toggle` works as a toggle. Dark colours live in `styles.css` under `:root[data-theme="dark"]`.
