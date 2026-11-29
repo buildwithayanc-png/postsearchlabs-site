@@ -968,3 +968,22 @@ html.gh-top .gh:not(.is-open)::before { opacity: 0; }
    without this each one got its own dot and its own pill. */
 .book__meta span span::before, .sitebox__meta span span::before { content: none; }
 .final .book__meta span span { padding: 0; border: 0; border-radius: 0; background: none; color: inherit; }
+
+/* ==========================================================================
+   Footer on phones: compact. It was about 1.3 screens tall.
+   The intro paragraph hides, link rows are tighter, and on pages that have the
+   bar fixed to the bottom of the screen the footer's own audit button hides too.
+   ========================================================================== */
+@media (max-width: 600px) {
+  .footer__top { padding-block: 30px 18px; gap: 22px; }
+  .site-footer .brand { font-size: 21px; }
+  .footer__slogan { margin-top: 10px; font-size: 18px; line-height: 1.2; }
+  .footer__about { display: none; }
+  .site-footer .footer__cta { margin-top: 14px; }
+  body.has-mbar .site-footer .footer__cta { display: none; }
+  .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 16px; }
+  .footer__h { margin-bottom: 2px; font-size: 11px; }
+  .footer__col a { min-height: 31px; font-size: 14px; }
+  .footer__bottom { padding-block: 14px 16px; gap: 2px; font-size: 12.5px; }
+  .footer__meta { font-size: 12px; }
+}
