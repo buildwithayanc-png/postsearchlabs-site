@@ -144,9 +144,9 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fustat:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fustat:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"></noscript>
 <script src="theme.js?v=3"></script>
-<script src="geo.js?v=2"></script>
+<script src="geo.js?v=3"></script>
 <link rel="stylesheet" href="styles.css?v=20261122h">
-<link rel="stylesheet" href="goji.css?v=10">
+<link rel="stylesheet" href="goji.css?v=11">
 <script src="consent.js?v=2"></script>
 </head>
 <body>
@@ -350,7 +350,7 @@
     </div>
   </section>
 
-  <!-- AI visibility check: the lead form. leads.js saves it to Supabase (table website_leads). -->
+  <!-- AI visibility audit: the order card. Step one is the website, step two is the details and payment. leads.js runs it. -->
   <section class="section audit" id="audit">
     <div class="wrap">
       <div class="audit__grid">
@@ -366,15 +366,17 @@
           <a class="audit__call" href="/scorecard">Not ready yet? Take the free 3-minute AI Shortlist Scorecard →</a>
         </div>
 
-        <div class="audit__card offer">
+        <div class="audit__card offer" data-audit-order>
           <p class="offer__price"><span class="p-in">₹99</span><span class="p-intl">$99</span><small>one-time · no subscription</small></p>
-          <ul class="offer__list">
+          <ul class="offer__list" data-step-one>
             <li>Checked on all 6 AI engines</li>
             <li>The competitors AI names instead of you</li>
             <li>Your top 3 fixes, ranked</li>
             <li>A short walkthrough with our team</li>
           </ul>
-          <form class="offer__form" action="#audit" data-site-form="audit" novalidate>
+
+          <!-- Step one: the website -->
+          <form class="offer__form" action="#audit" data-site-form="audit" data-step-one novalidate>
             <label class="sitebox__field">
               <span class="sr-only">Your company website</span>
               <input type="text" name="website" inputmode="url" autocomplete="url" placeholder="https://yourstartup.com" required>
@@ -382,7 +384,60 @@
             <button class="sitebox__btn" type="submit">Start my audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
           </form>
           <p class="sitebox__hint" data-site-hint hidden>Please enter your website, for example yourstartup.com</p>
-          <p class="offer__note">Next, you add your details and pay on our secure audit page. Your report arrives within 48 hours.</p>
+          <p class="offer__note" data-step-one>Next, you add your details and pay right here. Your report arrives within 48 hours.</p>
+
+          <!-- Step two: details and payment. India pays by Razorpay on this page; elsewhere we email the payment link. -->
+          <form class="lead" data-order-form novalidate hidden onsubmit="return false">
+            <label class="lead__field"><span>Company website</span>
+              <input type="text" name="website" inputmode="url" autocomplete="url" placeholder="https://yourstartup.com" maxlength="300" required>
+            </label>
+            <div class="lead__row">
+              <label class="lead__field"><span>Full name</span>
+                <input type="text" name="full_name" autocomplete="name" maxlength="120" required>
+              </label>
+              <label class="lead__field"><span>Work email</span>
+                <input type="email" name="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
+              </label>
+            </div>
+            <div class="lead__row">
+              <label class="lead__field only-in"><span>WhatsApp number</span>
+                <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="+91 98765 43210" maxlength="16">
+              </label>
+              <label class="lead__field only-intl"><span>Country</span>
+                <input type="text" name="country" autocomplete="country-name" placeholder="e.g. United States" maxlength="80">
+              </label>
+              <label class="lead__field"><span>Company stage</span>
+                <select name="stage" required>
+                  <option value="" disabled selected>Select a stage</option>
+                  <option>Idea / pre-launch</option>
+                  <option>Bootstrapped</option>
+                  <option>Pre-seed</option>
+                  <option>Seed</option>
+                  <option>Series A or later</option>
+                </select>
+              </label>
+            </div>
+            <label class="lead__field"><span>What does your product do? <em>(optional, one line)</em></span>
+              <input type="text" name="product" placeholder="e.g. AI note-taker for sales teams" maxlength="300">
+            </label>
+            <label class="lead__hp" aria-hidden="true">Leave this empty
+              <input type="text" name="company_fax" tabindex="-1" autocomplete="off">
+            </label>
+            <p class="lead__error" role="alert" hidden></p>
+            <button class="lead__submit" type="submit"><span data-pay-label>Continue to pay <span class="p-in">₹99</span><span class="p-intl">$99</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
+            <p class="lead__legal">By continuing, you agree to our <a href="/terms">Terms</a>, <a href="/privacy">Privacy policy</a> and <a href="/refund">Refund policy</a>.<span class="p-in"> Secure payment by UPI, card or netbanking.</span></p>
+          </form>
+
+          <div class="lead__done" data-done="saved" tabindex="-1" hidden>
+            <span class="lead__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+            <h3>Got your details.</h3>
+            <p data-done-text>We'll send your payment link shortly.</p>
+          </div>
+          <div class="lead__done" data-done="paid" tabindex="-1" hidden>
+            <span class="lead__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+            <h3>Payment received. You're in!</h3>
+            <p>Your AI visibility audit has started. Expect your report by email<span class="p-in"> and WhatsApp</span> within 48 hours.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -455,7 +510,7 @@
 
 <script src="site.js?v=20261122e"></script>
 <script src="tools.js?v=3" defer></script>
-<script src="leads.js?v=3" defer></script>
+<script src="leads.js?v=4" defer></script>
 <script src="motion.js?v=3" defer></script>
 </body>
 </html>

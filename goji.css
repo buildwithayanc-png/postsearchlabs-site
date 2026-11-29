@@ -898,6 +898,9 @@ html.gh-top .gh:not(.is-open)::before { opacity: 0; }
 .p-in { display: none; }
 :root[data-region="in"] .p-in { display: inline; }
 :root[data-region="in"] .p-intl { display: none; }
+/* Whole blocks for one region only (form fields) */
+:root:not([data-region="in"]) .only-in { display: none; }
+:root[data-region="in"] .only-intl { display: none; }
 
 /* Paid audit offer card (home page, #audit) */
 .offer { display: flex; flex-direction: column; gap: 18px; }
@@ -913,6 +916,14 @@ html.gh-top .gh:not(.is-open)::before { opacity: 0; }
 .offer__form.is-invalid .sitebox__field { border-color: #D92D20; }
 .offer .sitebox__hint { margin: -8px 0 0; }
 .offer__note { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+/* Step two: the price shrinks and the order form takes the card */
+.offer [hidden] { display: none; }
+.offer.is-step2 { gap: 20px; }
+.offer.is-step2 .offer__price, .offer.is-done .offer__price { font-size: clamp(40px, 5vw, 52px); }
+.offer.is-step2 .offer__price small, .offer.is-done .offer__price small { display: inline; margin: 0 0 0 10px; }
+.offer .lead { animation: offer-in .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes offer-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .offer .lead { animation: none; } }
 @media (max-width: 560px) {
   .offer__form { flex-direction: column; }
 }

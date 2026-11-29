@@ -49,8 +49,9 @@ The AI visibility audit is paid: **₹99 in India, $99 everywhere else**. The fr
 
 - `geo.js` runs in the `<head>` of every page and decides the region. India's time zone means India; everything else is international. No location lookup is made. Visitors are not shown a way to switch: India sees only ₹99 and everyone else sees only $99. For testing, open a page with `?region=in` or `?region=intl`; that choice is kept in the browser as `psl_region_test` until you open the other one.
 - In the HTML, the two prices sit side by side: `<span class="p-in">₹99</span><span class="p-intl">$99</span>`. The styles in `goji.css` show the right one. Without JavaScript the $99 version shows.
-- Every audit button goes to the home page's `#audit` section. The website boxes there and in the hero (`leads.js`) send the visitor to the right audit page with their website filled in.
-- Orders and payments happen on the audit pages, which are separate repos: India is `postsearchlabs-audit` (https://audit.postsearchlabs.com, Razorpay) and international is `postsearchlabs-audit-global`. To change either address, edit `URLS` at the top of `geo.js`.
+- Every audit button goes to the home page's `#audit` section. The whole order happens there, in the card, in two steps (`leads.js`): the website first, then the details and payment. The website box in the hero opens step two with the website filled in. Nothing redirects to another site.
+- India (₹99): the order is saved to the Supabase table `audit_orders` and Razorpay's payment window opens on the page. The Razorpay keys are Supabase secrets used by the Edge Function `audit-checkout` (its source is in the `postsearchlabs-audit` repo); this site must be in that function's `ALLOWED_ORIGINS`. Everyone else ($99): the order is saved to `audit_orders_intl` and we email the payment link, until an international gateway is added.
+- The two ads landing pages are separate repos and still work on their own: `postsearchlabs-audit` (https://audit.postsearchlabs.com) and `postsearchlabs-audit-global`. This site no longer links to them.
 - To change a price, change it on this site (search for `p-in` and `p-intl`, plus `terms.html`, `faq.html` and `llms.txt`) and on the audit page itself.
 - The old free-check form saved to the Supabase table `website_leads`. Nothing writes to it now; the old leads are still there.
 
