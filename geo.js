@@ -3,11 +3,11 @@
   Visitors in India see ₹99 and go to the India audit page. Everyone else sees $99 and
   goes to the international audit page.
 
-  How the region is chosen, in order:
-  1. A link with ?region=in or ?region=intl (also remembered for later visits).
-  2. The visitor's own earlier choice (the "In India? / Not in India?" switch).
-  3. The device time zone: India's time zone means India. No location lookup is made
-     and nothing is sent anywhere.
+  How the region is chosen:
+  The device time zone. India's time zone means India; every other time zone, in any
+  country, is international. No location lookup is made and nothing is sent anywhere.
+  Visitors are not shown a way to switch. For testing, open a page with ?region=in or
+  ?region=intl; that choice is remembered in the browser until you open the other one.
 
   In the HTML, wrap the India text in class "p-in" and the other text in class "p-intl".
   This script runs in the <head>, so the right one shows from the first paint.
@@ -18,7 +18,7 @@
     "in": "https://audit.postsearchlabs.com/",
     "intl": "https://buildwithayanc-png.github.io/postsearchlabs-audit-global/"
   };
-  var KEY = "psl_region";
+  var KEY = "psl_region_test"; // renamed, so a choice saved by the old visitor switch is ignored
   var region = "intl";
   try {
     var asked = new URLSearchParams(window.location.search).get("region");
@@ -47,17 +47,6 @@
     // Links that go straight to the audit page
     Array.prototype.forEach.call(document.querySelectorAll("[data-audit-link]"), function (a) {
       a.href = auditUrl(a.getAttribute("data-audit-link"));
-    });
-    // "In India?" / "Not in India?" switch
-    Array.prototype.forEach.call(document.querySelectorAll("[data-region-switch]"), function (btn) {
-      btn.addEventListener("click", function () {
-        try { window.localStorage.setItem(KEY, region === "in" ? "intl" : "in"); } catch (e) {}
-        // Drop any ?region= from the address, or it would undo the choice on reload.
-        var here = new URL(window.location.href);
-        here.searchParams.delete("region");
-        if (here.href === window.location.href) window.location.reload();
-        else window.location.replace(here.href);
-      });
     });
   });
 })();

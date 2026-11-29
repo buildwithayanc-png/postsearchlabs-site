@@ -47,7 +47,7 @@ The ☰ button opens the full menu at every screen width. Links are grouped unde
 ## The paid audit and its price by region
 The AI visibility audit is paid: **₹99 in India, $99 everywhere else**. The free tools (shortlist test, pipeline calculator, scorecard) stay free.
 
-- `geo.js` runs in the `<head>` of every page and decides the region. India's time zone means India; everything else is international. No location lookup is made. A visitor can switch with the "In India? / Not in India?" link in the audit section, and a link can force it with `?region=in` or `?region=intl`. The choice is kept in the browser as `psl_region`.
+- `geo.js` runs in the `<head>` of every page and decides the region. India's time zone means India; everything else is international. No location lookup is made. Visitors are not shown a way to switch: India sees only ₹99 and everyone else sees only $99. For testing, open a page with `?region=in` or `?region=intl`; that choice is kept in the browser as `psl_region_test` until you open the other one.
 - In the HTML, the two prices sit side by side: `<span class="p-in">₹99</span><span class="p-intl">$99</span>`. The styles in `goji.css` show the right one. Without JavaScript the $99 version shows.
 - Every audit button goes to the home page's `#audit` section. The website boxes there and in the hero (`leads.js`) send the visitor to the right audit page with their website filled in.
 - Orders and payments happen on the audit pages, which are separate repos: India is `postsearchlabs-audit` (https://audit.postsearchlabs.com, Razorpay) and international is `postsearchlabs-audit-global`. To change either address, edit `URLS` at the top of `geo.js`.
