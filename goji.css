@@ -927,3 +927,8 @@ html.gh-top .gh:not(.is-open)::before { opacity: 0; }
 @media (max-width: 560px) {
   .offer__form { flex-direction: column; }
 }
+
+/* The price spans (.p-in / .p-intl) inside a dotted line are plain text, not extra items:
+   without this each one got its own dot and its own pill. */
+.book__meta span span::before, .sitebox__meta span span::before { content: none; }
+.final .book__meta span span { padding: 0; border: 0; border-radius: 0; background: none; color: inherit; }
