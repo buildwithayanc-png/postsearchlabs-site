@@ -774,6 +774,8 @@ html.gh-top .gh:not(.is-open)::before { opacity: 0; }
 }
 .steps__note { margin-top: 24px; font-size: 14px; line-height: 1.5; }
 @media (max-width: 760px) {
+  /* The three steps stack on phones. A sideways swipe row here caught the page scroll. */
+  .steps { grid-template-columns: 1fr; gap: 12px; }
   .steps .step { padding: 22px; }
   .step h3 { font-size: 20px; }
   .step p { font-size: 15px; }
@@ -911,11 +913,6 @@ html.gh-top .gh:not(.is-open)::before { opacity: 0; }
 .offer__form.is-invalid .sitebox__field { border-color: #D92D20; }
 .offer .sitebox__hint { margin: -8px 0 0; }
 .offer__note { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
-.offer__switch {
-  align-self: flex-start; padding: 0; border: 0; background: none; cursor: pointer;
-  color: var(--muted); font: 500 13.5px/1.4 var(--body); text-decoration: underline; text-underline-offset: 3px;
-}
-.offer__switch:hover { color: var(--ink); }
 @media (max-width: 560px) {
   .offer__form { flex-direction: column; }
 }
