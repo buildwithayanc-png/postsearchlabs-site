@@ -73,8 +73,16 @@
         },
         {
           "@type": "Offer",
-          "name": "Free AI visibility check",
-          "price": "0",
+          "name": "AI visibility audit (India)",
+          "price": "99",
+          "priceCurrency": "INR",
+          "eligibleRegion": "IN",
+          "url": "https://audit.postsearchlabs.com/"
+        },
+        {
+          "@type": "Offer",
+          "name": "AI visibility audit (international)",
+          "price": "99",
           "priceCurrency": "USD",
           "url": "https://postsearchlabs.com/#audit"
         }
@@ -136,8 +144,9 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fustat:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fustat:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"></noscript>
 <script src="theme.js?v=3"></script>
+<script src="geo.js?v=1"></script>
 <link rel="stylesheet" href="styles.css?v=20261122h">
-<link rel="stylesheet" href="goji.css?v=8">
+<link rel="stylesheet" href="goji.css?v=9">
 <script src="consent.js?v=2"></script>
 </head>
 <body>
@@ -157,7 +166,7 @@
     </nav>
     <div class="gh__cta">
       <a class="hb hb--ghost" href="/scorecard">Free scorecard</a>
-      <a class="hb hb--primary" href="#audit"><span class="hb__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>Free AI check</a>
+      <a class="hb hb--primary" href="#audit"><span class="hb__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span><span class="lbl">AI audit · <span class="p-in">₹99</span><span class="p-intl">$99</span></span></a>
     </div>
     <button class="gh__toggle" type="button" aria-expanded="false" aria-controls="gh-panel" aria-label="Open menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"></path></svg>
@@ -174,7 +183,7 @@
     </nav>
     <div class="gh__panel-cta">
       <a class="hb hb--ghost" href="/scorecard">Free scorecard</a>
-      <a class="hb hb--primary" href="#audit"><span class="hb__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>Free AI check</a>
+      <a class="hb hb--primary" href="#audit"><span class="hb__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span><span class="lbl">AI audit · <span class="p-in">₹99</span><span class="p-intl">$99</span></span></a>
     </div>
     <button class="gh__theme" type="button" data-theme-toggle hidden><span class="when-light">Night mode</span><span class="when-dark">Day mode</span></button>
   </div>
@@ -193,14 +202,15 @@
 
       <div class="hero__video">
         <div class="sitebox">
-          <form class="sitebox__form" action="#audit" data-site-form novalidate>
+          <form class="sitebox__form" action="#audit" data-site-form="hero" novalidate>
             <label class="sitebox__field">
               <span class="sr-only">Your company website</span>
               <input type="text" name="website" inputmode="url" autocomplete="url" placeholder="https://yourstartup.com" required>
             </label>
-            <button class="sitebox__btn" type="submit">Check my AI visibility <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
+            <button class="sitebox__btn" type="submit">Get my AI audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
           </form>
           <p class="sitebox__hint" data-site-hint hidden>Please enter your website, for example yourstartup.com</p>
+          <p class="sitebox__meta"><span><span class="p-in">₹99</span><span class="p-intl">$99</span> one-time</span><span>Report in 48 hours</span><span>Reviewed by a human</span></p>
         </div>
       </div>
 
@@ -277,8 +287,8 @@
       </div>
       <div class="steps swipe" data-swipe>
         <div class="step">
-          <div class="step__top"><span class="step__n">1</span><span class="step__time">Week 1</span></div>
-          <h3>Free share-of-voice audit</h3>
+          <div class="step__top"><span class="step__n">1</span><span class="step__time">48 hours</span></div>
+          <h3>AI visibility audit</h3>
           <p>We map your buyers' prompts, run them across the major AI engines and show who gets recommended instead of you.</p>
         </div>
         <div class="step">
@@ -345,71 +355,35 @@
     <div class="wrap">
       <div class="audit__grid">
         <div class="audit__intro">
-          <p class="kicker">Free AI visibility check</p>
+          <p class="kicker">AI visibility audit · <span class="p-in">₹99</span><span class="p-intl">$99</span></p>
           <h2>Find out what AI tells your buyers about you.</h2>
-          <p class="lede">Tell us a little about your startup. We'll run the prompts your buyers use across ChatGPT, Gemini, Perplexity, Claude and Google AI, and reply by email within one business day.</p>
+          <p class="lede">We run the prompts your buyers use across ChatGPT, Gemini, Perplexity, Claude and Google AI. A person reviews every answer, and your report arrives within 48 hours.</p>
           <ul class="audit__list">
             <li><strong>Where you show up</strong>Which AI assistants mention your product today, and how they describe it.</li>
             <li><strong>Who gets named instead</strong>The competitors AI recommends when your product is left out.</li>
             <li><strong>What to fix first</strong>The few changes most likely to get you onto the shortlist.</li>
           </ul>
-          <a class="audit__call" href="/scorecard">Not ready yet? Take the 3-minute AI Shortlist Scorecard →</a>
+          <a class="audit__call" href="/scorecard">Not ready yet? Take the free 3-minute AI Shortlist Scorecard →</a>
         </div>
 
-        <div class="audit__card">
-          <form class="lead" data-lead-form novalidate>
-            <label class="lead__field"><span>Company website</span>
-              <input type="text" name="website" inputmode="url" autocomplete="url" placeholder="https://yourstartup.com" maxlength="300" required>
+        <div class="audit__card offer">
+          <p class="offer__price"><span class="p-in">₹99</span><span class="p-intl">$99</span><small>one-time · no subscription</small></p>
+          <ul class="offer__list">
+            <li>Checked on all 6 AI engines</li>
+            <li>The competitors AI names instead of you</li>
+            <li>Your top 3 fixes, ranked</li>
+            <li>A short walkthrough with our team</li>
+          </ul>
+          <form class="offer__form" action="#audit" data-site-form="audit" novalidate>
+            <label class="sitebox__field">
+              <span class="sr-only">Your company website</span>
+              <input type="text" name="website" inputmode="url" autocomplete="url" placeholder="https://yourstartup.com" required>
             </label>
-            <div class="lead__row">
-              <label class="lead__field"><span>Full name</span>
-                <input type="text" name="full_name" autocomplete="name" maxlength="120" required>
-              </label>
-              <label class="lead__field"><span>Work email</span>
-                <input type="email" name="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
-              </label>
-            </div>
-            <div class="lead__row">
-              <label class="lead__field"><span>Your role</span>
-                <select name="role" required>
-                  <option value="" disabled selected>Select your role</option>
-                  <option>Founder / CEO</option>
-                  <option>Co-founder</option>
-                  <option>Marketing or growth lead</option>
-                  <option>Product lead</option>
-                  <option>Other</option>
-                </select>
-              </label>
-              <label class="lead__field"><span>Company stage</span>
-                <select name="stage" required>
-                  <option value="" disabled selected>Select a stage</option>
-                  <option>Bootstrapped</option>
-                  <option>Pre-seed</option>
-                  <option>Seed</option>
-                  <option>Series A</option>
-                  <option>Series B or later</option>
-                </select>
-              </label>
-            </div>
-            <label class="lead__field"><span>What does your product do? <em>(one line)</em></span>
-              <input type="text" name="product" placeholder="e.g. AI note-taker for sales teams" maxlength="300" required>
-            </label>
-            <label class="lead__field"><span>Main competitors <em>(optional)</em></span>
-              <input type="text" name="competitors" placeholder="2–3 names, if you know them" maxlength="300">
-            </label>
-            <label class="lead__hp" aria-hidden="true">Leave this empty
-              <input type="text" name="company_fax" tabindex="-1" autocomplete="off">
-            </label>
-            <p class="lead__error" role="alert" hidden></p>
-            <button class="lead__submit" type="submit"><span>Get my AI visibility check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
-            <p class="lead__legal">By submitting, you agree to our <a href="/privacy">Privacy policy</a>. We only use your details to reply to you.</p>
+            <button class="sitebox__btn" type="submit">Start my audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
           </form>
-
-          <div class="lead__done" tabindex="-1" hidden>
-            <span class="lead__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-            <h3>Thanks, <span data-done-name>there</span>. We've got it.</h3>
-            <p>We'll review <strong data-done-site>your site</strong> and reply to <strong data-done-email>your email</strong> within one business day.</p>
-          </div>
+          <p class="sitebox__hint" data-site-hint hidden>Please enter your website, for example yourstartup.com</p>
+          <p class="offer__note">Next, you add your details and pay on our secure audit page. Your report arrives within 48 hours.</p>
+          <button class="offer__switch" type="button" data-region-switch><span class="p-in">Not in India? See the $99 price</span><span class="p-intl">In India? See the ₹99 price</span></button>
         </div>
       </div>
     </div>
@@ -426,7 +400,7 @@
         </a>
         <p class="footer__slogan">People stopped searching. <em>They started asking.</em></p>
         <p class="footer__about">We get B2B SaaS and AI startups recommended when buyers ask ChatGPT, Gemini, Perplexity, Claude and Google AI which tool to choose.</p>
-        <a class="btn btn--primary btn--sm footer__cta" href="#audit">Get a free AI check <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a class="btn btn--primary btn--sm footer__cta" href="#audit">Get your AI audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
       </div>
       <nav class="footer__cols" aria-label="Footer">
         <div class="footer__col">
@@ -452,7 +426,7 @@
             <li><a href="/about">About</a></li>
             <li><a href="/why">Why AI search matters</a></li>
             <li><a href="/faq">FAQ</a></li>
-            <li><a href="#audit">Free AI check</a></li>
+            <li><a href="#audit"><span class="lbl">AI audit · <span class="p-in">₹99</span><span class="p-intl">$99</span></span></a></li>
           </ul>
         </div>
         <div class="footer__col">
@@ -475,12 +449,12 @@
 
 <div class="mbar" data-mbar>
   <a class="btn btn--ghost" href="/scorecard">Free scorecard</a>
-  <a class="btn btn--primary" href="#audit">Free AI check</a>
+  <a class="btn btn--primary" href="#audit"><span class="lbl">AI audit · <span class="p-in">₹99</span><span class="p-intl">$99</span></span></a>
 </div>
 
 <script src="site.js?v=20261122e"></script>
 <script src="tools.js?v=3" defer></script>
-<script src="leads.js?v=2" defer></script>
+<script src="leads.js?v=3" defer></script>
 <script src="motion.js?v=3" defer></script>
 </body>
 </html>

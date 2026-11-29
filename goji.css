@@ -888,3 +888,34 @@ html.gh-top .gh:not(.is-open)::before { opacity: 0; }
   .hero .sitebox__form { padding-block: clamp(10px, 1.6vh, 16px); }
   .engines { margin-top: clamp(18px, 3.5vh, 52px); gap: 12px; }
 }
+
+/* ==========================================================================
+   Audit price by region (see geo.js): ₹99 in India, $99 everywhere else.
+   Wrap India text in .p-in and the other text in .p-intl.
+   ========================================================================== */
+.p-in { display: none; }
+:root[data-region="in"] .p-in { display: inline; }
+:root[data-region="in"] .p-intl { display: none; }
+
+/* Paid audit offer card (home page, #audit) */
+.offer { display: flex; flex-direction: column; gap: 18px; }
+.offer__price { margin: 0; font: 600 clamp(60px, 8vw, 88px)/.95 var(--display); letter-spacing: -0.04em; color: var(--accent); }
+.offer__price small { display: block; margin-top: 12px; font: 500 14px/1.3 var(--body); letter-spacing: 0; color: var(--muted); }
+.offer__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; font-size: 15.5px; line-height: 1.45; }
+.offer__list li { position: relative; padding-left: 30px; }
+.offer__list li::before {
+  content: ""; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;
+}
+.offer__form { display: flex; margin: 6px 0 0; }
+.offer__form.is-invalid .sitebox__field { border-color: #D92D20; }
+.offer .sitebox__hint { margin: -8px 0 0; }
+.offer__note { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.offer__switch {
+  align-self: flex-start; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--muted); font: 500 13.5px/1.4 var(--body); text-decoration: underline; text-underline-offset: 3px;
+}
+.offer__switch:hover { color: var(--ink); }
+@media (max-width: 560px) {
+  .offer__form { flex-direction: column; }
+}
