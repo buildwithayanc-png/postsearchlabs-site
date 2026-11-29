@@ -12,7 +12,7 @@ Links use clean URLs (`/tools`, not `tools.html`). GitHub Pages serves `tools.ht
 - `scorecard.html`: free AI Shortlist Scorecard (12-question self-audit)
 - `about.html`: who we are, founder, contact
 - `privacy.html`, `terms.html`, `cookies.html`: legal pages
-- `tools.js`: shortlist test, pipeline model, scorecard and the phone booking bar. Runs in the browser, sends nothing.
+- `tools.js`: shortlist test, pipeline model, scorecard and the phone bottom bar. Runs in the browser, sends nothing.
 - `atlas.js`: scroll-driven signal map animation on the home page
 - `consent.js`: cookie banner (see below)
 - `local.html`, `startups.html`: redirects to the home page for old links
