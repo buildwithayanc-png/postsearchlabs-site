@@ -7,7 +7,7 @@
   Everything runs in the browser. Nothing is sent anywhere; the buttons link to the AI visibility check form.
 */
 (function () {
-  // Every tool ends on the free AI visibility check form on the home page.
+  // Every tool ends on the AI visibility audit section of the home page.
   var CAL = "/#audit";
   function calWith(notes) { return CAL; }
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -79,15 +79,15 @@
       var product = val("product") || "my product";
       if (!done) {
         tTitle.textContent = "Mark each answer to see your result.";
-        tText.textContent = "Tip: AI answers change from run to run. Our free AI visibility check runs every prompt several times on six engines and averages the result.";
+        tText.textContent = "Tip: AI answers change from run to run. Our AI visibility audit runs every prompt several times on six engines and averages the result.";
         tCta.href = CAL;
         return;
       }
       tTitle.textContent = "Named in " + yes + " of " + done + " answers" + (done < total ? " so far" : "") + ".";
       if (done < total) tText.textContent = "Keep going. " + (total - done) + " prompt" + (total - done > 1 ? "s" : "") + " left to check.";
-      else if (yes === 0) tText.textContent = "AI isn't putting you on the shortlist yet. That's fixable, and the free AI visibility check shows you why it's happening.";
+      else if (yes === 0) tText.textContent = "AI isn't putting you on the shortlist yet. That's fixable, and the AI visibility audit shows you why it's happening.";
       else if (yes < total) tText.textContent = "You're on some shortlists and missing from others. The gaps usually trace back to a handful of sources AI trusts.";
-      else tText.textContent = "Strong start. Now check the other engines and whether AI describes you correctly. The free AI visibility check covers both.";
+      else tText.textContent = "Strong start. Now check the other engines and whether AI describes you correctly. The AI visibility audit covers both.";
       tCta.href = calWith("Shortlist test: " + product + " named in " + yes + " of " + done + " answers. Category: " + (val("category") || "-") + ". Competitor: " + (val("competitor") || "-") + ".");
     }
 

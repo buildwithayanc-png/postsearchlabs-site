@@ -41,8 +41,15 @@ The ☰ button opens the full menu at every screen width. Links are grouped unde
 ## Day / night mode
 `theme.js` runs in the `<head>` of every page. The site follows the visitor's device setting until they click the toggle (the sun/moon button in the header, or the "Night mode" row in the phone menu). Their choice is saved in the browser as `psl_theme`. Any element with `data-theme-toggle` works as a toggle. Dark colours live in `styles.css` under `:root[data-theme="dark"]`.
 
-## Booking link
-All "Book a call" buttons point to the Cal.com 30-minute event. The shortlist test and scorecard add the visitor's result to the booking notes.
+## The paid audit and its price by region
+The AI visibility audit is paid: **₹99 in India, $99 everywhere else**. The free tools (shortlist test, pipeline calculator, scorecard) stay free.
+
+- `geo.js` runs in the `<head>` of every page and decides the region. India's time zone means India; everything else is international. No location lookup is made. A visitor can switch with the "In India? / Not in India?" link in the audit section, and a link can force it with `?region=in` or `?region=intl`. The choice is kept in the browser as `psl_region`.
+- In the HTML, the two prices sit side by side: `<span class="p-in">₹99</span><span class="p-intl">$99</span>`. The styles in `goji.css` show the right one. Without JavaScript the $99 version shows.
+- Every audit button goes to the home page's `#audit` section. The website boxes there and in the hero (`leads.js`) send the visitor to the right audit page with their website filled in.
+- Orders and payments happen on the audit pages, which are separate repos: India is `postsearchlabs-audit` (https://audit.postsearchlabs.com, Razorpay) and international is `postsearchlabs-audit-global`. To change either address, edit `URLS` at the top of `geo.js`.
+- To change a price, change it on this site (search for `p-in` and `p-intl`, plus `terms.html`, `faq.html` and `llms.txt`) and on the audit page itself.
+- The old free-check form saved to the Supabase table `website_leads`. Nothing writes to it now; the old leads are still there.
 
 ## Cookie banner
 `consent.js` shows the cookie banner (Accept all / Reject all / Customize) and remembers the choice for 6 months in the `psl_consent` cookie. Every page loads it in the `<head>`, and the "Cookie settings" link in each footer reopens it.
