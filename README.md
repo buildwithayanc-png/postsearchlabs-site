@@ -30,7 +30,7 @@ Every page has the same header and footer. If you change one, change it on all t
 Contact details live on `contact.html` (linked in every footer under Company): team@postsearchlabs.com, +91 96411 07973 (phone and WhatsApp) and Kolkata, West Bengal 743247, India. The same details appear on `refund.html`, `privacy.html`, `terms.html` and `llms.txt`. The email only works once the domain has a mailbox (MX records); set that up before relying on it. Still to add once the mailbox works: the home page final call to action, the About page and the schema in `index.html` and `about.html` (`"email"`).
 
 ## Refunds and payments
-`refund.html` is the refund, cancellation and delivery policy that Razorpay asks for. The ₹99 audit is non-refundable, except for duplicate payments or an audit we cannot deliver. Audit payments run through Razorpay on the separate ads landing page (repo `postsearchlabs-audit`).
+`refund.html` is the refund, cancellation and delivery policy that Razorpay asks for. The audit (₹99 in India, US$99 elsewhere) is non-refundable, except for duplicate payments or an audit we cannot deliver. India payments run through Razorpay on the India audit page (repo `postsearchlabs-audit`); see "The paid audit and its price by region" below.
 
 ## Changing the design
 After editing `styles.css`, change the `?v=` number on the stylesheet link in every page (for example `styles.css?v=20261201`). Browsers keep the old file for 10 minutes otherwise.
@@ -44,8 +44,15 @@ The ☰ button opens the full menu at every screen width. Links are grouped unde
 ## Day / night mode
 `theme.js` runs in the `<head>` of every page. The site follows the visitor's device setting until they click the toggle (the sun/moon button in the header, or the "Night mode" row in the phone menu). Their choice is saved in the browser as `psl_theme`. Any element with `data-theme-toggle` works as a toggle. Dark colours live in `styles.css` under `:root[data-theme="dark"]`.
 
-## Booking link
-All "Book a call" buttons point to the Cal.com 30-minute event. The shortlist test and scorecard add the visitor's result to the booking notes.
+## The paid audit and its price by region
+The AI visibility audit is paid: **₹99 in India, $99 everywhere else**. The free tools (shortlist test, pipeline calculator, scorecard) stay free.
+
+- `geo.js` runs in the `<head>` of every page and decides the region. India's time zone means India; everything else is international. No location lookup is made. A visitor can switch with the "In India? / Not in India?" link in the audit section, and a link can force it with `?region=in` or `?region=intl`. The choice is kept in the browser as `psl_region`.
+- In the HTML, the two prices sit side by side: `<span class="p-in">₹99</span><span class="p-intl">$99</span>`. The styles in `goji.css` show the right one. Without JavaScript the $99 version shows.
+- Every audit button goes to the home page's `#audit` section. The website boxes there and in the hero (`leads.js`) send the visitor to the right audit page with their website filled in.
+- Orders and payments happen on the audit pages, which are separate repos: India is `postsearchlabs-audit` (https://audit.postsearchlabs.com, Razorpay) and international is `postsearchlabs-audit-global`. To change either address, edit `URLS` at the top of `geo.js`.
+- To change a price, change it on this site (search for `p-in` and `p-intl`, plus `terms.html`, `faq.html` and `llms.txt`) and on the audit page itself.
+- The old free-check form saved to the Supabase table `website_leads`. Nothing writes to it now; the old leads are still there.
 
 ## Cookie banner
 `consent.js` shows the cookie banner (Accept all / Reject all / Customize) and remembers the choice for 6 months in the `psl_consent` cookie. Every page loads it in the `<head>`, and the "Cookie settings" link in each footer reopens it.
