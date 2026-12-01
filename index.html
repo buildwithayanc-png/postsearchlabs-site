@@ -138,7 +138,7 @@
 <script src="theme.js?v=3"></script>
 <script src="geo.js?v=4"></script>
 <link rel="stylesheet" href="styles.css?v=20261122h">
-<link rel="stylesheet" href="goji.css?v=16">
+<link rel="stylesheet" href="goji.css?v=17">
 <script src="consent.js?v=2"></script>
 </head>
 <body>
@@ -448,11 +448,28 @@
             </label>
             <p class="lead__error" role="alert" hidden></p>
             <button class="lead__submit" type="submit"><span data-pay-label>Get my full breakdown · $99</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
-            <p class="offer__note">Next, we email you a secure $99 payment link. Your full breakdown arrives within 48 hours of payment.</p>
+            <p class="offer__note">Next, you pay $99 securely with PayPal or a card. Your full breakdown arrives within 48 hours of payment.</p>
             <p class="lead__legal">By continuing, you agree to our <a href="/terms">Terms</a>, <a href="/privacy">Privacy policy</a> and <a href="/refund">Refund policy</a>. <button type="button" class="check__link" data-back>Back to my result</button></p>
           </form>
 
-          <!-- Saved -->
+          <!-- 5. Pay with PayPal (shown once the order is saved) -->
+          <div class="check__pane" data-state="pay" tabindex="-1" hidden>
+            <p class="check__tag"><span>Last step</span><span>$99 one-time</span><span>48 hours</span></p>
+            <h3 class="check__title">Thanks, <span data-done-name>there</span>. Pay $99 to start your full breakdown.</h3>
+            <div class="check__paypal" data-paypal></div>
+            <p class="lead__error" role="alert" data-pay-error hidden></p>
+            <p class="offer__note">Secure payment by PayPal or card. Your full breakdown for <strong data-domain></strong> arrives at <strong data-done-email></strong> within 48 hours of payment.</p>
+            <p class="check__under"><span>Can't pay right now?</span><button type="button" class="check__link" data-pay-later>Email me the payment link instead</button></p>
+          </div>
+
+          <!-- Paid -->
+          <div class="lead__done check__pane" data-state="paid" tabindex="-1" hidden>
+            <span class="lead__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+            <h3>Payment received. You're in!</h3>
+            <p>Your full AI visibility breakdown for <strong data-domain></strong> has started. Expect it at <strong data-done-email></strong> within 48 hours.</p>
+          </div>
+
+          <!-- Saved, to be paid later -->
           <div class="lead__done check__pane" data-state="done" tabindex="-1" hidden>
             <span class="lead__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
             <h3>Got it, <span data-done-name>there</span>.</h3>
@@ -531,7 +548,7 @@
 
 <script src="site.js?v=20261122e"></script>
 <script src="tools.js?v=3" defer></script>
-<script src="leads.js?v=5" defer></script>
+<script src="leads.js?v=6" defer></script>
 <script src="motion.js?v=3" defer></script>
 </body>
 </html>

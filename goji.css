@@ -1089,3 +1089,7 @@ html.gh-top .gh:not(.is-open)::before { opacity: 0; }
   .check__pane, .check__steps li.is-on::before { animation: none; }
   .check__arc { transition: none; }
 }
+
+/* PayPal step inside the free check card */
+.check__paypal { min-height: 104px; padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line); }
+.check__pane[data-state="pay"], .check__pane[data-state="paid"] { outline: none; }

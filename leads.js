@@ -5,8 +5,14 @@
     1. The visitor types their website (in the card, or in the box in the hero).
     2. We scan their live site and show a real score, which AI engines can read the site,
        and three findings. The other findings are locked.
-    3. To unlock the full breakdown ($99) they add their name and email. The order is saved
-       and we email the payment link. The breakdown arrives within 48 hours of payment.
+    3. To unlock the full breakdown ($99) they add their name and email. The order is saved.
+    4. They pay $99 with PayPal (or a card) right in the card. If PayPal cannot load, or they
+       choose to pay later, we email the payment link instead.
+       The breakdown arrives within 48 hours of payment.
+
+  PayPal: the Client ID below is public and safe to show. The Secret lives only in Vercel
+  (project psl-ai-check). The price is set on that server (api/paypal.js), not here, and a
+  payment only counts once PayPal confirms it there.
 
   The scan runs on our own small service (CHECK_URL, the "psl-ai-check" project on Vercel).
   It reads only public pages of the site that was typed in.
@@ -22,9 +28,12 @@
   var SUPABASE_URL = "https://jbthimqagqthsoraffyl.supabase.co";
   var SUPABASE_KEY = "sb_publishable_M4MbmkOciErD-UV8A9GSMw_BEWVk7rj";
   var TABLE = "audit_orders_intl";
-  var CHECK_URL = "https://psl-ai-check.vercel.app/api/check";
-  // When the site is opened on this computer for testing, use the test copy of the scan service.
-  if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) CHECK_URL = "http://localhost:4174/api/check";
+  var SERVICE = "https://psl-ai-check.vercel.app";
+  // When the site is opened on this computer for testing, use the test copy of the service.
+  if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) SERVICE = "http://localhost:4174";
+  var CHECK_URL = SERVICE + "/api/check";
+  var PAY_URL = SERVICE + "/api/paypal";
+  var PAYPAL_CLIENT_ID = "BAACyN6TwP-L806Q3nOXsbrtAhfMUaSzkykNaZQvzsJIhxITOwE6vyAlyTbArLu2jhS1d3sYcmuJ-BRidI";
 
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 
@@ -230,6 +239,67 @@
     return out;
   }
 
+  /* ---------- 4: pay with PayPal ---------- */
+  function setAll(sel, text) {
+    Array.prototype.forEach.call(card.querySelectorAll(sel), function (n) { n.textContent = text; });
+  }
+  function payLater() { show("done"); states.done.focus(); }
+  q("[data-pay-later]").addEventListener("click", payLater);
+
+  var sdk = null;
+  function loadPayPal() {
+    if (window.paypal && window.paypal.Buttons) return Promise.resolve();
+    if (sdk) return sdk;
+    sdk = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "https://www.paypal.com/sdk/js?client-id=" + PAYPAL_CLIENT_ID + "&currency=USD&intent=capture&components=buttons";
+      s.async = true;
+      s.onload = function () { (window.paypal && window.paypal.Buttons) ? resolve() : reject(new Error("paypal sdk")); };
+      s.onerror = function () { sdk = null; reject(new Error("paypal sdk")); };
+      document.head.appendChild(s);
+    });
+    return sdk;
+  }
+  function payPost(body) {
+    return fetch(PAY_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (res) { return res.json(); });
+  }
+
+  function startPayment(data) {
+    var box = q("[data-paypal]");
+    var payError = q("[data-pay-error]");
+    box.textContent = "";
+    payError.hidden = true;
+    loadPayPal().then(function () {
+      show("pay");
+      states.pay.focus();
+      return window.paypal.Buttons({
+        style: { layout: "vertical", shape: "pill", label: "pay", height: 48 },
+        createOrder: function () {
+          payError.hidden = true;
+          return payPost({ action: "create", email: data.email, website: domain }).then(function (r) {
+            if (!r.ok) throw new Error(r.error || "create");
+            return r.id;
+          });
+        },
+        onApprove: function (approved) {
+          return payPost({ action: "capture", id: approved.orderID }).then(function (r) {
+            if (!r.ok) throw new Error(r.error || "capture");
+            show("paid");
+            states.paid.focus();
+          });
+        },
+        onError: function () {
+          payError.textContent = "The payment didn't go through and you have not been charged. Please try again, or ask us to email you the payment link.";
+          payError.hidden = false;
+        }
+      }).render(box);
+    }).catch(function () {
+      // PayPal could not load (blocked or offline). The order is saved, so we email the link.
+      payLater();
+    });
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     errorBox.hidden = true;
@@ -265,10 +335,9 @@
       body: JSON.stringify(data)
     }).then(function (res) {
       if (!res.ok) throw new Error("Status " + res.status);
-      q("[data-done-name]").textContent = data.full_name.split(" ")[0] || "there";
-      q("[data-done-email]").textContent = data.email;
-      show("done");
-      states.done.focus();
+      setAll("[data-done-name]", data.full_name.split(" ")[0] || "there");
+      setAll("[data-done-email]", data.email);
+      startPayment(data);
     }).catch(function () {
       button.disabled = false;
       payLabel.textContent = PAY_TEXT;
