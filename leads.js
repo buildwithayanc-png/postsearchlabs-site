@@ -1,74 +1,178 @@
 /*
-  AUDIT ORDER (home page, the card in the "AI visibility audit" section)
-  The whole order happens on this page, in two steps inside the card:
+  FREE AI VISIBILITY CHECK + FULL BREAKDOWN ORDER (home page, the card in the #audit section)
+
+  Everything happens inside the card:
     1. The visitor types their website (in the card, or in the box in the hero).
-    2. They add their details and pay.
+    2. We scan their live site and show a real score, which AI engines can read the site,
+       and three findings. The other findings are locked.
+    3. To unlock the full breakdown ($99) they add their name and email. The order is saved
+       and we email the payment link. The breakdown arrives within 48 hours of payment.
 
-  The region comes from geo.js:
-    India (₹99)          → the order is saved and Razorpay's payment window opens on this page.
-                           Supabase table: audit_orders. The Razorpay keys live in Supabase
-                           (Edge Function "audit-checkout"), never in this file.
-    Everyone else ($99)  → the order is saved and we email the payment link.
-                           Supabase table: audit_orders_intl.
+  The scan runs on our own small service (CHECK_URL, the "psl-ai-check" project on Vercel).
+  It reads only public pages of the site that was typed in.
 
-  The key below is Supabase's public "publishable" key. It can only add an order;
+  Orders are saved to the Supabase table audit_orders_intl, the same table the $99 landing
+  page uses. The key below is Supabase's public "publishable" key. It can only add an order;
   it cannot read, change or delete anything.
-  The old free-check form saved to the table website_leads. Nothing writes to it now.
+
+  The price on this site is $99 for everyone. The ₹99 India offer lives only on
+  audit.postsearchlabs.com and is not mentioned here.
 */
 (function () {
   var SUPABASE_URL = "https://jbthimqagqthsoraffyl.supabase.co";
   var SUPABASE_KEY = "sb_publishable_M4MbmkOciErD-UV8A9GSMw_BEWVk7rj";
-  var CHECKOUT_URL = SUPABASE_URL + "/functions/v1/audit-checkout";
-  var BRAND_LOGO = "https://postsearchlabs.com/apple-touch-icon.png";
-  var BRAND_COLOR = "#F2542D";
+  var TABLE = "audit_orders_intl";
+  var CHECK_URL = "https://psl-ai-check.vercel.app/api/check";
+  // When the site is opened on this computer for testing, use the test copy of the scan service.
+  if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) CHECK_URL = "http://localhost:4174/api/check";
 
-  var india = !!(window.PSL_AUDIT && window.PSL_AUDIT.region === "in");
-  var PRICE = india ? "₹99" : "$99";
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 
   function clean(v, max) { return String(v || "").trim().replace(/\s+/g, " ").slice(0, max); }
-  function normSite(v) {
-    v = clean(v, 300);
-    if (v && !/^https?:\/\//i.test(v)) v = "https://" + v;
-    return v;
+  function domainOf(v) {
+    return clean(v, 300).toLowerCase().replace(/^https?:\/\//, "").replace(/[\/?#].*$/, "").replace(/^www\./, "");
   }
-  function looksLikeSite(v) { return /^https?:\/\/[^\s\/.]+(\.[^\s\/.]+)*\.[a-z]{2,}([\/?#]\S*)?$/i.test(v); }
-  function phoneDigits(v) { return String(v || "").replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""); }
+  function looksLikeDomain(d) { return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(d); }
   function reduceMotion() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
 
-  var card = document.querySelector("[data-audit-order]");
+  var card = document.querySelector("[data-ai-check]");
   var form = card && card.querySelector("[data-order-form]");
   if (!card || !form) return;
 
+  var states = {};
+  Array.prototype.forEach.call(card.querySelectorAll("[data-state]"), function (n) { states[n.getAttribute("data-state")] = n; });
+  var q = function (sel) { return card.querySelector(sel); };
   var field = function (name) { return form.elements.namedItem(name); };
   var errorBox = form.querySelector(".lead__error");
   var button = form.querySelector(".lead__submit");
   var payLabel = form.querySelector("[data-pay-label]");
-  var doneSaved = card.querySelector('[data-done="saved"]');
-  var donePaid = card.querySelector('[data-done="paid"]');
-  var stepOneParts = card.querySelectorAll("[data-step-one]");
+  var PAY_TEXT = payLabel.textContent;
   var openedAt = Date.now();
-  var pendingOrder = null;
+  var result = null;   // the last scan
+  var domain = "";
 
-  /* ---------- Step 1 → step 2 ---------- */
-  function openStepTwo(site, focus) {
-    field("website").value = site;
-    Array.prototype.forEach.call(stepOneParts, function (el) { el.hidden = true; });
-    card.classList.add("is-step2");
-    form.hidden = false;
-    if (focus) setTimeout(function () {
-      try { field("full_name").focus({ preventScroll: true }); } catch (err) {}
-    }, reduceMotion() ? 0 : 500);
+  function show(name) {
+    Object.keys(states).forEach(function (k) { states[k].hidden = k !== name; });
+    card.setAttribute("data-showing", name);
   }
 
-  // The website boxes: the one in the hero and the one in the card
+  /* ---------- 1 → 2: scan the site ---------- */
+  var STEPS = ["Reading your home page", "Checking which AI engines may read it", "Looking for what AI needs to quote you", "Working out your score"];
+  var stepTimer = null;
+  function startSteps() {
+    var list = q("[data-scan-steps]");
+    list.textContent = "";
+    STEPS.forEach(function (t) { list.appendChild(el("li", null, t)); });
+    var i = 0;
+    list.children[0].className = "is-on";
+    clearInterval(stepTimer);
+    stepTimer = setInterval(function () {
+      if (i >= STEPS.length - 1) return clearInterval(stepTimer);
+      list.children[i].className = "is-done";
+      i += 1;
+      list.children[i].className = "is-on";
+    }, 900);
+  }
+
+  function scan(site) {
+    domain = site;
+    result = null;
+    Array.prototype.forEach.call(card.querySelectorAll("[data-domain]"), function (n) { n.textContent = domain; });
+    show("scan");
+    startSteps();
+    var started = Date.now();
+    fetch(CHECK_URL + "?site=" + encodeURIComponent(domain))
+      .then(function (res) { return res.json(); })
+      .catch(function () { return { ok: false, error: "network" }; })
+      .then(function (data) {
+        // Let the steps play for a moment so the result does not flash in.
+        var wait = Math.max(0, (reduceMotion() ? 0 : 2800) - (Date.now() - started));
+        setTimeout(function () {
+          clearInterval(stepTimer);
+          if (data && data.ok) { result = data; renderResult(data); show("result"); }
+          else scanFailed(data && data.error);
+        }, wait);
+      });
+  }
+
+  function scanFailed(reason) {
+    var text = reason === "unreachable"
+      ? "We couldn't open " + domain + ". Check the spelling, or your site may be blocking automated visits, which can keep AI engines out too."
+      : reason === "busy"
+        ? "That's a lot of checks in a short time. Please try again in a few minutes."
+        : reason === "invalid"
+          ? "That doesn't look like a website address. Try something like yourstartup.com."
+          : "The check didn't go through. Please check your connection and try again.";
+    q("[data-fail-text]").textContent = text;
+    show("fail");
+  }
+
+  /* ---------- 2: the result ---------- */
+  var MARK = { pass: "✓", partial: "!", fail: "✕" };
+  var WORD = { pass: "Good", partial: "Needs work", fail: "Missing" };
+
+  function renderResult(d) {
+    q("[data-result-head]").setAttribute("data-tone", d.band.toLowerCase());
+    q("[data-score]").textContent = d.score;
+    q("[data-band]").textContent = d.band;
+    q("[data-passed]").textContent = d.passed + " of " + d.total + " checks passed";
+    var ring = q("[data-ring]");
+    var length = 2 * Math.PI * 52;
+    ring.style.strokeDasharray = length;
+    ring.style.strokeDashoffset = length;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      ring.style.strokeDashoffset = length * (1 - d.score / 100);
+    }); });
+
+    var engines = q("[data-engines]");
+    engines.textContent = "";
+    d.engines.forEach(function (e) {
+      var li = el("li", e.allowed ? "is-open" : "is-blocked");
+      li.appendChild(el("span", "check__dot", e.allowed ? "✓" : "✕"));
+      li.appendChild(document.createTextNode(e.name));
+      li.appendChild(el("span", "sr-only", e.allowed ? " can read your site" : " is blocked from your site"));
+      engines.appendChild(li);
+    });
+
+    var open = q("[data-open]");
+    open.textContent = "";
+    d.open.forEach(function (c) {
+      var li = el("li", "is-" + c.status);
+      li.appendChild(el("span", "check__mark", MARK[c.status]));
+      var body = el("div");
+      var top = el("p", "check__name", c.label);
+      top.appendChild(el("span", "check__status", WORD[c.status]));
+      body.appendChild(top);
+      body.appendChild(el("p", "check__detail", c.detail));
+      li.appendChild(body);
+      open.appendChild(li);
+    });
+
+    var locked = q("[data-locked]");
+    locked.textContent = "";
+    d.locked.forEach(function (label) {
+      var li = el("li");
+      li.appendChild(el("span", "check__name", label));
+      li.appendChild(el("span", "check__blur", "Result hidden"));
+      locked.appendChild(li);
+    });
+    q("[data-locked-count]").textContent = d.locked.length + " more checks on your site";
+  }
+
+  /* ---------- The website boxes: the one in the hero and the one in the card ---------- */
   Array.prototype.forEach.call(document.querySelectorAll("[data-site-form]"), function (siteForm) {
     var siteInput = siteForm.elements.namedItem("website");
     var hint = siteForm.parentElement.querySelector("[data-site-hint]");
     siteForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var site = normSite(siteInput.value);
-      if (!looksLikeSite(site)) {
+      var site = domainOf(siteInput.value);
+      if (!looksLikeDomain(site)) {
         siteForm.classList.add("is-invalid");
         if (hint) hint.hidden = false;
         siteInput.focus();
@@ -76,9 +180,10 @@
       }
       siteForm.classList.remove("is-invalid");
       if (hint) hint.hidden = true;
-      openStepTwo(site, true);
+      scan(site);
       if (!card.contains(siteForm)) {
-        var target = document.querySelector("#audit .audit__grid") || card;
+        // On phones the card sits below the intro text, so go straight to the card.
+        var target = (window.innerWidth >= 900 && document.querySelector("#audit .audit__grid")) || card;
         target.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
       }
     });
@@ -88,15 +193,29 @@
     });
   });
 
-  /* ---------- Step 2: details and payment ---------- */
-  function fail(message, el) {
+  Array.prototype.forEach.call(card.querySelectorAll("[data-again]"), function (b) {
+    b.addEventListener("click", function () {
+      show("ask");
+      var input = states.ask.querySelector('input[name="website"]');
+      input.value = "";
+      input.focus();
+    });
+  });
+  q("[data-unlock]").addEventListener("click", function () {
+    show("order");
+    openedAt = Date.now();
+    setTimeout(function () { try { field("full_name").focus({ preventScroll: true }); } catch (err) {} }, 50);
+  });
+  q("[data-back]").addEventListener("click", function () { show("result"); });
+
+  /* ---------- 3: name and email, then the order is saved ---------- */
+  function fail(message, input) {
     errorBox.textContent = message;
     errorBox.hidden = false;
-    if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
+    if (input) { input.setAttribute("aria-invalid", "true"); input.focus(); }
   }
-  Array.prototype.forEach.call(form.querySelectorAll("input, select"), function (el) {
-    el.addEventListener("input", function () { el.removeAttribute("aria-invalid"); errorBox.hidden = true; });
-    el.addEventListener("change", function () { el.removeAttribute("aria-invalid"); });
+  Array.prototype.forEach.call(form.querySelectorAll("input"), function (input) {
+    input.addEventListener("input", function () { input.removeAttribute("aria-invalid"); errorBox.hidden = true; });
   });
 
   function campaignTags() {
@@ -111,157 +230,48 @@
     return out;
   }
 
-  function setBusy(text) { button.disabled = true; payLabel.textContent = text; }
-  function resetButton() { button.disabled = false; payLabel.textContent = "Continue to pay " + PRICE; }
-
-  function showDone(box, text) {
-    if (text) box.querySelector("[data-done-text]").textContent = text;
-    form.hidden = true;
-    doneSaved.hidden = true; donePaid.hidden = true;
-    box.hidden = false;
-    card.classList.add("is-done");
-    box.focus();
-  }
-  function firstName(data) { return clean(data.full_name, 120).split(" ")[0] || "there"; }
-  function savedWithoutPayment(data) {
-    showDone(doneSaved, india
-      ? "Thanks, " + firstName(data) + ". We'll send your ₹99 payment link on WhatsApp (" + data.phone + ") shortly."
-      : "Thanks, " + firstName(data) + ". We'll email your secure $99 payment link to " + data.email + " shortly.");
-  }
-
-  function post(url, body) {
-    return fetch(url, {
-      method: "POST",
-      headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    }).then(function (res) { return res.json(); });
-  }
-  function insert(table, row) {
-    return fetch(SUPABASE_URL + "/rest/v1/" + table, {
-      method: "POST",
-      headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
-      body: JSON.stringify(row)
-    }).then(function (res) { if (!res.ok) throw new Error("Status " + res.status); });
-  }
-
-  // Razorpay's script loads when the visitor reaches step two, so the payment window opens fast.
-  var checkoutScript = null;
-  function loadCheckout() {
-    if (window.Razorpay) return Promise.resolve();
-    if (checkoutScript) return checkoutScript;
-    checkoutScript = new Promise(function (resolve, reject) {
-      var s = document.createElement("script");
-      s.src = "https://checkout.razorpay.com/v1/checkout.js";
-      s.async = true;
-      s.onload = resolve;
-      s.onerror = function () { checkoutScript = null; reject(new Error("checkout script")); };
-      document.head.appendChild(s);
-    });
-    return checkoutScript;
-  }
-  if (india) form.addEventListener("focusin", function () { loadCheckout().catch(function () {}); }, { once: true });
-
-  function openCheckout(order, data) {
-    setBusy("Opening secure payment…");
-    return loadCheckout().then(function () {
-      var checkout = new window.Razorpay({
-        key: order.key_id,
-        order_id: order.razorpay_order_id,
-        amount: order.amount,
-        currency: order.currency,
-        name: "PostSearchLabs",
-        description: "₹99 AI Visibility Audit",
-        image: BRAND_LOGO,
-        prefill: { name: data.full_name, email: data.email, contact: data.phone },
-        notes: { order_id: order.order_id, website: data.website },
-        theme: { color: BRAND_COLOR },
-        retry: { enabled: true },
-        modal: {
-          confirm_close: true,
-          ondismiss: function () {
-            resetButton();
-            fail("Payment not completed. Press the button to try again; your details are saved.");
-          }
-        },
-        handler: function (resp) {
-          setBusy("Confirming payment…");
-          post(CHECKOUT_URL, {
-            action: "verify",
-            order_id: order.order_id,
-            razorpay_order_id: resp.razorpay_order_id,
-            razorpay_payment_id: resp.razorpay_payment_id,
-            razorpay_signature: resp.razorpay_signature
-          }).catch(function () {}).then(function () {
-            // Razorpay has taken the payment. If the check above failed, the webhook marks the order paid.
-            pendingOrder = null;
-            showDone(donePaid);
-          });
-        }
-      });
-      checkout.open();
-    }).catch(function () {
-      // The payment window could not load (blocked or offline). The order is saved, so fall back.
-      savedWithoutPayment(data);
-    });
-  }
-
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     errorBox.hidden = true;
 
     // Bots fill the hidden field or submit instantly. Drop them quietly.
-    if (field("company_fax").value || Date.now() - openedAt < 2500) return;
+    if (field("company_fax").value || Date.now() - openedAt < 1500) return;
+
+    var india = !!(window.PSL_AUDIT && window.PSL_AUDIT.region === "in");
+    var tags = campaignTags();
+    tags.source = "free_ai_check";
+    if (result) { tags.free_score = result.score; tags.free_band = result.band; }
 
     var data = {
-      website: normSite(field("website").value),
+      website: "https://" + domain,
       full_name: clean(field("full_name").value, 120),
       email: clean(field("email").value, 254).toLowerCase(),
-      stage: clean(field("stage").value, 80) || null,
-      product: clean(field("product").value, 300) || null,
+      country: india ? "India" : "Not asked",
+      stage: "Not asked",
+      product: null,
       page: window.location.pathname.slice(0, 200),
       referrer: document.referrer ? document.referrer.slice(0, 500) : null,
-      utm: campaignTags()
+      utm: tags
     };
-    var digits = phoneDigits(field("phone").value);
-    if (india) data.phone = "+91" + digits; else data.country = clean(field("country").value, 80);
 
-    if (!looksLikeSite(data.website)) return fail("Please enter your company website, for example https://yourstartup.com.", field("website"));
     if (!data.full_name) return fail("Please enter your name.", field("full_name"));
-    if (!EMAIL_RE.test(data.email)) return fail("Please enter a valid work email.", field("email"));
-    if (india && !/^[6-9]\d{9}$/.test(digits)) return fail("Please enter a 10-digit WhatsApp number.", field("phone"));
-    if (!india && data.country.length < 2) return fail("Please enter your country.", field("country"));
-    if (!data.stage) return fail("Please choose your company stage.", field("stage"));
+    if (!EMAIL_RE.test(data.email)) return fail("Please enter a valid email address.", field("email"));
 
-    if (!india) {
-      setBusy("Saving…");
-      insert("audit_orders_intl", data).then(function () {
-        savedWithoutPayment(data);
-      }).catch(function () {
-        resetButton();
-        fail("Sorry, that didn't go through. Please check your connection and try again in a minute.");
-      });
-      return;
-    }
-
-    // India. Same details as an order already started here (the payment window was closed)? Reopen it.
-    var fingerprint = [data.website, data.full_name, data.email, data.phone, data.stage, data.product].join("|");
-    if (pendingOrder && pendingOrder.fingerprint === fingerprint) { openCheckout(pendingOrder, data); return; }
-
-    setBusy("Saving…");
-    loadCheckout().catch(function () {});
-    post(CHECKOUT_URL, Object.assign({ action: "create" }, data)).then(function (r) {
-      if (!r.ok) throw new Error("create failed");
-      if (!r.gateway) return savedWithoutPayment(data);
-      pendingOrder = {
-        fingerprint: fingerprint, order_id: r.order_id, razorpay_order_id: r.razorpay_order_id,
-        key_id: r.key, amount: r.amount, currency: r.currency
-      };
-      return openCheckout(pendingOrder, data);
+    button.disabled = true;
+    payLabel.textContent = "Saving…";
+    fetch(SUPABASE_URL + "/rest/v1/" + TABLE, {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("Status " + res.status);
+      q("[data-done-name]").textContent = data.full_name.split(" ")[0] || "there";
+      q("[data-done-email]").textContent = data.email;
+      show("done");
+      states.done.focus();
     }).catch(function () {
-      // Payment service unreachable: save the order the simple way so the lead is never lost.
-      return insert("audit_orders", data).then(function () { savedWithoutPayment(data); });
-    }).catch(function () {
-      resetButton();
+      button.disabled = false;
+      payLabel.textContent = PAY_TEXT;
       fail("Sorry, that didn't go through. Please check your connection and try again in a minute.");
     });
   });

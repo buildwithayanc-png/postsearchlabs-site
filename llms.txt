@@ -25,7 +25,7 @@ Software buyers now build vendor shortlists inside AI assistants before they tal
 
 ## How an engagement works
 
-1. AI visibility audit (48 hours; ₹99 in India, US$99 elsewhere, one-time): we map buyer prompts, run them across the six AI engines and show who gets recommended instead of the client.
+1. AI visibility audit (48 hours; US$99, one-time; a free instant AI visibility check comes first): we map buyer prompts, run them across the six AI engines and show who gets recommended instead of the client.
 2. 90-day visibility sprint: positioning, structured data, comparison pages and third-party citations.
 3. From month 4, monthly growth: ongoing content and citations with monthly reporting on share of voice and pipeline.
 
@@ -43,7 +43,7 @@ First meaningful movement typically shows within 60 to 90 days.
 
 ## Contact
 
-- [AI visibility audit](https://postsearchlabs.com/#audit): a one-time paid audit, ₹99 in India (https://audit.postsearchlabs.com/) and US$99 elsewhere. We run your buyers' real prompts across six AI engines; a person reviews the answers and the report arrives within 48 hours.
+- [AI visibility audit](https://postsearchlabs.com/#audit): a free instant AI visibility check for any website (score out of 100 and which AI engines can read the site), with an optional full audit for US$99, one-time. In the full audit we run your buyers' real prompts across six AI engines; a person reviews the answers and the report arrives within 48 hours.
 
 ## Optional
 

@@ -4,7 +4,7 @@ Static site for postsearchlabs.com (GitHub Pages). AI search visibility for B2B 
 
 Links use clean URLs (`/tools`, not `tools.html`). GitHub Pages serves `tools.html` at `/tools` automatically, and the old `.html` addresses still work; each page's canonical tag points to the clean URL.
 
-- `index.html`: home, kept short: hero, signal map, the numbers, what you get, how it works, an Explore grid and the final call to action
+- `index.html`: home, kept short: hero, signal map, the numbers, what you get, how it works, an Explore grid and the free AI visibility check
 - `services.html`: outcomes, deliverables, how it works with the first 30 days, comparison table, how we measure, fit check, promise
 - `tools.html`: free shortlist test and pipeline calculator
 - `why.html`: what changed, what it costs, the numbers
@@ -30,7 +30,7 @@ Every page has the same header and footer. If you change one, change it on all t
 Contact details live on `contact.html` (linked in every footer under Company): team@postsearchlabs.com, +91 96411 07973 (phone and WhatsApp) and Kolkata, West Bengal 743247, India. The same details appear on `refund.html`, `privacy.html`, `terms.html` and `llms.txt`. The email only works once the domain has a mailbox (MX records); set that up before relying on it. Still to add once the mailbox works: the home page final call to action, the About page and the schema in `index.html` and `about.html` (`"email"`).
 
 ## Refunds and payments
-`refund.html` is the refund, cancellation and delivery policy that Razorpay asks for. The audit (₹99 in India, US$99 elsewhere) is non-refundable, except for duplicate payments or an audit we cannot deliver. India payments run through Razorpay on the India audit page (repo `postsearchlabs-audit`); see "The paid audit and its price by region" below.
+`refund.html` is the refund, cancellation and delivery policy that Razorpay asks for. The paid audit is non-refundable, except for duplicate payments or an audit we cannot deliver. India payments run through Razorpay on the India audit page (repo `postsearchlabs-audit`), which links to this policy; see "The free AI visibility check and the $99 full breakdown" below.
 
 ## Changing the design
 After editing `styles.css`, change the `?v=` number on the stylesheet link in every page (for example `styles.css?v=20261201`). Browsers keep the old file for 10 minutes otherwise.
@@ -44,16 +44,16 @@ The ☰ button opens the full menu at every screen width. Links are grouped unde
 ## Day / night mode
 `theme.js` runs in the `<head>` of every page. The site follows the visitor's device setting until they click the toggle (the sun/moon button in the header, or the "Night mode" row in the phone menu). Their choice is saved in the browser as `psl_theme`. Any element with `data-theme-toggle` works as a toggle. Dark colours live in `styles.css` under `:root[data-theme="dark"]`.
 
-## The paid audit and its price by region
-The AI visibility audit is paid: **₹99 in India, $99 everywhere else**. The free tools (shortlist test, pipeline calculator, scorecard) stay free.
+## The free AI visibility check and the $99 full breakdown
+The home page's `#audit` section is a free AI visibility check. Every "Free AI check" button on the site goes there.
 
-- `geo.js` runs in the `<head>` of every page and decides the region. India's time zone means India; everything else is international. No location lookup is made. Visitors are not shown a way to switch: India sees only ₹99 and everyone else sees only $99. For testing, open a page with `?region=in` or `?region=intl`; that choice is kept in the browser as `psl_region_test` until you open the other one.
-- In the HTML, the two prices sit side by side: `<span class="p-in">₹99</span><span class="p-intl">$99</span>`. The styles in `goji.css` show the right one. Without JavaScript the $99 version shows.
-- Every audit button goes to the home page's `#audit` section. The whole order happens there, in the card, in two steps (`leads.js`): the website first, then the details and payment. The website box in the hero opens step two with the website filled in. Nothing redirects to another site.
-- India (₹99): the order is saved to the Supabase table `audit_orders` and Razorpay's payment window opens on the page. The Razorpay keys are Supabase secrets used by the Edge Function `audit-checkout` (its source is in the `postsearchlabs-audit` repo); this site must be in that function's `ALLOWED_ORIGINS`. Everyone else ($99): the order is saved to `audit_orders_intl` and we email the payment link, until an international gateway is added.
-- The two ads landing pages are separate repos and still work on their own: `postsearchlabs-audit` (https://audit.postsearchlabs.com) and `postsearchlabs-audit-global`. This site no longer links to them.
-- To change a price, change it on this site (search for `p-in` and `p-intl`, plus `terms.html`, `faq.html` and `llms.txt`) and on the audit page itself.
-- The old free-check form saved to the Supabase table `website_leads`. Nothing writes to it now; the old leads are still there.
+- The visitor types a website (in the hero box or in the card). `leads.js` sends the address to our scan service, which reads the site's public pages (home page, `robots.txt`, `llms.txt`, `sitemap.xml`) and returns a real score out of 100, which AI engines may read the site, and three findings. The other findings are locked: the service sends only their names, never their results.
+- The scan service is a separate small project, `psl-ai-check`, on Vercel (code in `C:Usersayancpsl-ai-check`, the file `api/check.js`). The scores and the wording of each finding live there. Its address is `CHECK_URL` at the top of `leads.js`. It only answers this site.
+- "Unlock the full breakdown · $99" asks for a name and an email. The order is saved to the Supabase table `audit_orders_intl` with `country` and `stage` set to "Not asked" (country is "India" for visitors in India's time zone) and the free score saved inside `utm` (`source: free_ai_check`, `free_score`, `free_band`). We then email the $99 payment link by hand and deliver the full breakdown within 48 hours of payment.
+- **The price on this site is $99 for everyone.** The ₹99 India offer lives only on https://audit.postsearchlabs.com (repo `postsearchlabs-audit`). This site does not show ₹99 anywhere and does not link to that page. The legal pages (`terms.html`, `refund.html`, `privacy.html`) are linked from both audit landing pages, so they say "at the price shown on the page where you order it" instead of naming a rupee price.
+- `geo.js` now only notes whether the visitor is in India (from the time zone), for the saved country. The `p-in` / `p-intl` classes in `goji.css` still work but no page uses them.
+- To test on this computer: run `node C:Usersayancpsl-ai-checkdev.mjs` and open http://localhost:4173.
+- The old tables `audit_orders` (India) and `website_leads` are no longer written to from this site.
 
 ## Cookie banner
 `consent.js` shows the cookie banner (Accept all / Reject all / Customize) and remembers the choice for 6 months in the `psl_consent` cookie. Every page loads it in the `<head>`, and the "Cookie settings" link in each footer reopens it.
