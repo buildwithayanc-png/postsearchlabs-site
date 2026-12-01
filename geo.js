@@ -1,21 +1,15 @@
 /*
-  AUDIT PRICE BY REGION
-  Visitors in India see ₹99 and pay with Razorpay on the home page. Everyone else sees $99;
-  their order is saved and we email the payment link. leads.js reads the region from here.
+  VISITOR REGION
+  The audit price on this site is $99 for everyone. The ₹99 India offer lives only on
+  audit.postsearchlabs.com, and this site does not show it or link to it.
 
-  How the region is chosen:
-  The device time zone. India's time zone means India; every other time zone, in any
-  country, is international. No location lookup is made and nothing is sent anywhere.
-  Visitors are not shown a way to switch. For testing, open a page with ?region=in or
-  ?region=intl; that choice is remembered in the browser until you open the other one.
-
-  In the HTML, wrap India text in class "p-in" and the other text in class "p-intl"
-  (for whole blocks, such as form fields: "only-in" and "only-intl").
-  This script runs in the <head>, so the right one shows from the first paint.
-  Without JavaScript the international ($99) version shows.
+  This script only notes whether the visitor is in India, from the device time zone
+  (no location lookup is made and nothing is sent anywhere). leads.js saves that with
+  an order as the country. For testing, open a page with ?region=in or ?region=intl;
+  that choice is remembered in the browser until you open the other one.
 */
 (function () {
-  var KEY = "psl_region_test"; // renamed, so a choice saved by the old visitor switch is ignored
+  var KEY = "psl_region_test";
   var region = "intl";
   try {
     var asked = new URLSearchParams(window.location.search).get("region");
@@ -31,5 +25,5 @@
     }
   } catch (e) {}
   document.documentElement.setAttribute("data-region", region);
-  window.PSL_AUDIT = { region: region, price: region === "in" ? "₹99" : "$99" };
+  window.PSL_AUDIT = { region: region, price: "$99" };
 })();
