@@ -8,6 +8,8 @@ Software buyers now build vendor shortlists inside AI assistants before they tal
 
 - GEO (generative engine optimization): the work of getting a product named and cited in the answers AI assistants give.
 - Share of voice: the share of a fixed set of buyer prompts in which an AI engine names a product, compared with its competitors.
+- AEO (answer engine optimization): optimizing content to be chosen as the direct answer to a question, for example in featured snippets and voice assistants.
+- SEO (search engine optimization): getting pages ranked in search engine results. SEO, AEO and GEO share foundations but are measured differently.
 
 ## Who we work with
 
@@ -34,12 +36,20 @@ First meaningful movement typically shows within 60 to 90 days.
 ## Pages
 
 - [Home](https://postsearchlabs.com/): What PostSearchLabs does, how AI assistants decide which tools to recommend, what you get and how an engagement works.
+- [Pricing](https://postsearchlabs.com/pricing): Free AI visibility check, US$99 one-time AI visibility audit (48 hours), and a 90-day visibility sprint quoted after the audit.
+- [What is GEO?](https://postsearchlabs.com/what-is-geo): A guide to generative engine optimization for SaaS founders: how AI assistants pick brands, the parts of a GEO program and how to measure it.
+- [GEO vs SEO vs AEO](https://postsearchlabs.com/geo-vs-seo): A side-by-side comparison of the three, where they overlap, and what a startup should do first.
 - [Services](https://postsearchlabs.com/services): Outcomes, deliverables, how an engagement works, comparison with other options, how results are measured, fit check and what we promise.
 - [Free tools](https://postsearchlabs.com/tools): A shortlist test that writes the prompts buyers use, and a pipeline calculator. Both run in the browser.
 - [AI Shortlist Scorecard](https://postsearchlabs.com/scorecard): A free 12-question self-audit that scores how ready a startup is to be recommended by AI and lists the top fixes.
 - [Why AI search matters](https://postsearchlabs.com/why): What changed for software buyers, what it costs a startup to be left out, and the survey numbers behind it.
 - [FAQ](https://postsearchlabs.com/faq): Answers on GEO versus SEO, engines covered, measurement, timelines, guarantees and how we work with a client's team.
 - [About PostSearchLabs](https://postsearchlabs.com/about): Who we are, why we focus only on B2B SaaS and AI startups, what we do, how we work, and our founder, Ayan Chakraborty.
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/company/postsearchlabs)
+- [X](https://x.com/postsearchlabs)
 
 ## Contact
 

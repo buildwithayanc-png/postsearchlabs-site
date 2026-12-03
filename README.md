@@ -9,6 +9,8 @@ Links use clean URLs (`/tools`, not `tools.html`). GitHub Pages serves `tools.ht
 - `tools.html`: free shortlist test and pipeline calculator
 - `why.html`: what changed, what it costs, the numbers
 - `faq.html`: FAQ, with the FAQ schema
+- `pricing.html`: free check, $99 audit and the sprint (quoted after the audit), with an OfferCatalog schema
+- `what-is-geo.html`, `geo-vs-seo.html`: answer-first guides with Article and FAQ schema, written so AI assistants can quote them
 - `scorecard.html`: free AI Shortlist Scorecard (12-question self-audit)
 - `about.html`: who we are, founder, contact
 - `privacy.html`, `terms.html`, `cookies.html`: legal pages
@@ -61,3 +63,8 @@ The home page's `#audit` section is a free AI visibility check. Every "Free AI c
 To add a tracking tool, paste its ID into `CONSENT_TOOLS` at the top of `consent.js` (Google Analytics 4, Microsoft Clarity, LinkedIn Insight Tag or Meta Pixel), then raise `CONSENT_VERSION` by 1 so visitors are asked again. The tool loads only after the visitor allows its category. `cookies.html` lists only the tools that have an ID. Name the provider in `privacy.html` too.
 
 For any other script, write it as `<script type="text/plain" data-consent="analytics" src="..."></script>` (or `data-consent="marketing"`). It runs only after consent.
+
+## Search and AI visibility (SEO, AEO, GEO)
+Every indexable page has a title, description, canonical, robots snippet controls (`max-snippet:-1`), Open Graph and Twitter tags (`og:locale` en_US) and JSON-LD (WebPage + BreadcrumbList at least). The Organization entity (`#org` in `index.html` and `about.html`) links the company LinkedIn and X profiles in `sameAs`; keep those identical everywhere. When you add a page: copy a guide page, add it to `sitemap.xml` (with `lastmod`), to `llms.txt`, and to the footer Company list on every page. Keep the answer to the page question in its first two sentences.
+
+IndexNow: the file `27557c6c959261bfefc8c5dba0e58f68.txt` at the root is the IndexNow key. After publishing changed pages, ping `https://api.indexnow.org/indexnow` with that key and the changed URLs so Bing (which feeds ChatGPT search and Copilot) and other engines recrawl them quickly. Do not delete the file.
