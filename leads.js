@@ -21,7 +21,7 @@
   page uses. The key below is Supabase's public "publishable" key. It can only add an order;
   it cannot read, change or delete anything.
 
-  The price on this site is $99 for everyone. The ₹99 India offer lives only on
+  The price on this site is $99 for everyone. A separate local offer lives only on
   audit.postsearchlabs.com and is not mentioned here.
 */
 (function () {

@@ -1,6 +1,6 @@
 /*
   VISITOR REGION
-  The audit price on this site is $99 for everyone. The ₹99 India offer lives only on
+  The audit price on this site is $99 for everyone. A separate local offer lives only on
   audit.postsearchlabs.com, and this site does not show it or link to it.
 
   This script only notes whether the visitor is in India, from the device time zone

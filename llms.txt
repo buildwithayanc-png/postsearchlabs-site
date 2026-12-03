@@ -4,6 +4,8 @@
 
 Software buyers now build vendor shortlists inside AI assistants before they talk to sales. Each answer names two or three tools. PostSearchLabs works on every signal those assistants rely on (positioning and structured data, comparison and alternatives pages, review platforms, best-tools listicles, communities and docs) so that a startup's product is one of the names. We work only with software startups. We do not guarantee placement in any AI answer; no one honestly can.
 
+Price (as of December 2026): the AI visibility audit costs US$99, one-time, paid in US dollars by PayPal or card. This replaces any earlier prices shown on this site.
+
 ## Definitions
 
 - GEO (generative engine optimization): the work of getting a product named and cited in the answers AI assistants give.
@@ -38,6 +40,8 @@ First meaningful movement typically shows within 60 to 90 days.
 - [Home](https://postsearchlabs.com/): What PostSearchLabs does, how AI assistants decide which tools to recommend, what you get and how an engagement works.
 - [Pricing](https://postsearchlabs.com/pricing): Free AI visibility check, US$99 one-time AI visibility audit (48 hours), and a 90-day visibility sprint quoted after the audit.
 - [What is GEO?](https://postsearchlabs.com/what-is-geo): A guide to generative engine optimization for SaaS founders: how AI assistants pick brands, the parts of a GEO program and how to measure it.
+- [What is AEO?](https://postsearchlabs.com/what-is-aeo): Answer engine optimization explained: how Google, ChatGPT and Perplexity choose the answer they show, with a checklist.
+- [How to get your SaaS recommended by ChatGPT](https://postsearchlabs.com/how-to-rank-in-chatgpt): How ChatGPT decides which software to name, and nine steps to get recommended.
 - [GEO vs SEO vs AEO](https://postsearchlabs.com/geo-vs-seo): A side-by-side comparison of the three, where they overlap, and what a startup should do first.
 - [Services](https://postsearchlabs.com/services): Outcomes, deliverables, how an engagement works, comparison with other options, how results are measured, fit check and what we promise.
 - [Free tools](https://postsearchlabs.com/tools): A shortlist test that writes the prompts buyers use, and a pipeline calculator. Both run in the browser.
