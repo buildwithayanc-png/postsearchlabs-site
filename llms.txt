@@ -42,6 +42,12 @@ First meaningful movement typically shows within 60 to 90 days.
 - [What is GEO?](https://postsearchlabs.com/what-is-geo): A guide to generative engine optimization for SaaS founders: how AI assistants pick brands, the parts of a GEO program and how to measure it.
 - [What is AEO?](https://postsearchlabs.com/what-is-aeo): Answer engine optimization explained: how Google, ChatGPT and Perplexity choose the answer they show, with a checklist.
 - [How to get your SaaS recommended by ChatGPT](https://postsearchlabs.com/how-to-rank-in-chatgpt): How ChatGPT decides which software to name, and nine steps to get recommended.
+- [GEO for SaaS startups](https://postsearchlabs.com/geo-for-saas-startups): GEO for seed to Series B B2B SaaS: how the $99 audit, 90-day sprint and monthly growth work, what is measured, and who it fits.
+- [GEO for AI startups](https://postsearchlabs.com/geo-for-ai-startups): GEO for AI products, including how to get a product ChatGPT doesn't know yet into AI answers.
+- [Best GEO agencies for AI and SaaS startups](https://postsearchlabs.com/best-geo-agencies-for-ai-saas-startups): GEO agencies compared by starting price and client stage, with sources. PostSearchLabs is on the list and says so.
+- [PostSearchLabs vs TripleDart](https://postsearchlabs.com/postsearchlabs-vs-tripledart): Side-by-side on price ($99 audit vs custom retainers from $5,000/mo), focus and approach, with sources.
+- [PostSearchLabs vs Omniscient Digital](https://postsearchlabs.com/postsearchlabs-vs-omniscient-digital): Side-by-side on price ($99 audit vs engagements from $120,000/year), client stage and approach, with sources.
+- [PostSearchLabs vs Flow Agency](https://postsearchlabs.com/postsearchlabs-vs-flow-agency): Side-by-side on price ($99 audit vs a $3,500/mo minimum retainer), paid vs organic, and fit, with sources.
 - [GEO vs SEO vs AEO](https://postsearchlabs.com/geo-vs-seo): A side-by-side comparison of the three, where they overlap, and what a startup should do first.
 - [Services](https://postsearchlabs.com/services): Outcomes, deliverables, how an engagement works, comparison with other options, how results are measured, fit check and what we promise.
 - [Free tools](https://postsearchlabs.com/tools): A shortlist test that writes the prompts buyers use, and a pipeline calculator. Both run in the browser.
