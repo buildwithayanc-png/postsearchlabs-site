@@ -1,0 +1,22 @@
+metric,recent_yc_b2b_2025_2026_count,recent_pct,yc_top_companies_pct
+"Loads over https",841,100,
+"One clear main heading (H1)",715,85,
+"Sitemap",691,82.2,
+"Readable without JavaScript (250+ words)",665,79.1,
+"Title and description a sensible length",629,74.8,
+"Structured data describing the company or product",562,66.8,
+"llms.txt file",458,54.5,
+"Home page links to pricing",284,33.8,
+"FAQ content on the home page",249,29.6,
+"Home page links to comparison or alternatives pages",156,18.5,
+"All four: product schema, FAQ, pricing and comparison",65,7.7,
+"Blocks at least one AI crawler checked",70,8.3,7.5
+"Blocks ClaudeBot",61,7.3,6.0
+"Blocks GPTBot",65,7.7,3.0
+"Blocks OAI-SearchBot",3,0.4,1.5
+"Blocks PerplexityBot",3,0.4,3.0
+"Blocks Google-Extended",61,7.3,3.0
+"Under 100 words without JavaScript",103,12.2,14.9
+"Score 80 or more",389,46.3,49.3
+"Median score (of 100)",,76,78
+"Sites scanned",841,,67
