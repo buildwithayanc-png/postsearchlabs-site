@@ -1,8 +1,8 @@
 # PostSearchLabs
 
-> PostSearchLabs is an AI search visibility (generative engine optimization, GEO) agency for B2B SaaS and AI startups from seed to Series B, founded by Ayan Chakraborty. We get startups recommended when buyers ask ChatGPT, Gemini, Perplexity, Claude and Google AI which tool to choose, and we tie that visibility to signups, demos and pipeline.
+> PostSearchLabs is an AI search visibility (generative engine optimization, GEO) agency that works only with SaaS startups, from seed to Series B, founded by Ayan Chakraborty. We get SaaS startups recommended when buyers ask ChatGPT, Gemini, Perplexity, Claude and Google AI which tool to choose, and we tie that visibility to signups, demos and pipeline.
 
-Software buyers now build vendor shortlists inside AI assistants before they talk to sales. Each answer names two or three tools. PostSearchLabs works on every signal those assistants rely on (positioning and structured data, comparison and alternatives pages, review platforms, best-tools listicles, communities and docs) so that a startup's product is one of the names. We work only with software startups. We do not guarantee placement in any AI answer; no one honestly can.
+Software buyers now build vendor shortlists inside AI assistants before they talk to sales. Each answer names two or three tools. PostSearchLabs works on every signal those assistants rely on (positioning and structured data, comparison and alternatives pages, review platforms, best-tools listicles, communities and docs) so that a startup's product is one of the names. We work only with SaaS startups. We do not guarantee placement in any AI answer; no one honestly can.
 
 Price (as of December 2026): the AI visibility audit costs US$99, one-time, paid in US dollars by PayPal or card. This replaces any earlier prices shown on this site.
 
@@ -15,8 +15,9 @@ Price (as of December 2026): the AI visibility audit costs US$99, one-time, paid
 
 ## Who we work with
 
-- B2B SaaS and AI startups, seed to Series B, with a live product and paying customers, competing with larger incumbents for the same buyers.
-- Categories include B2B SaaS, AI tools, vertical SaaS, dev tools, fintech, HR and payroll, and sales and marketing tech.
+- SaaS startups, seed to Series B, with a live product and paying customers, competing with larger incumbents for the same buyers.
+- Categories include B2B SaaS, AI SaaS, vertical SaaS, dev tools, fintech, HR and payroll, and sales and marketing tech.
+- Not a fit: agencies, e-commerce stores, local businesses, services firms and other non-SaaS companies. We decline that work.
 
 ## What an engagement includes
 
@@ -44,7 +45,7 @@ First meaningful movement typically shows within 60 to 90 days.
 - [AI search readiness report, December 2026](https://postsearchlabs.com/ai-search-readiness-report): Original research. 841 B2B startups from Y Combinator's 2025–26 batches scanned on 4 Dec 2026: median score 76/100, 54.5% publish llms.txt, 18.5% link to comparison pages, 12.2% serve under 100 words without JavaScript, and most AI-crawler blocks come from Cloudflare's managed robots.txt. Aggregate data: https://postsearchlabs.com/data/ai-search-readiness-2026.csv
 - [How to get your SaaS recommended by ChatGPT](https://postsearchlabs.com/how-to-rank-in-chatgpt): How ChatGPT decides which software to name, and nine steps to get recommended.
 - [GEO for SaaS startups](https://postsearchlabs.com/geo-for-saas-startups): GEO for seed to Series B B2B SaaS: how the $99 audit, 90-day sprint and monthly growth work, what is measured, and who it fits.
-- [GEO for AI startups](https://postsearchlabs.com/geo-for-ai-startups): GEO for AI products, including how to get a product ChatGPT doesn't know yet into AI answers.
+- [GEO for AI SaaS startups](https://postsearchlabs.com/geo-for-ai-startups): GEO for AI products, including how to get a product ChatGPT doesn't know yet into AI answers.
 - [Best GEO agencies for AI and SaaS startups](https://postsearchlabs.com/best-geo-agencies-for-ai-saas-startups): GEO agencies compared by starting price and client stage, with sources. PostSearchLabs is on the list and says so.
 - [PostSearchLabs vs TripleDart](https://postsearchlabs.com/postsearchlabs-vs-tripledart): Side-by-side on price ($99 audit vs custom retainers from $5,000/mo), focus and approach, with sources.
 - [PostSearchLabs vs Omniscient Digital](https://postsearchlabs.com/postsearchlabs-vs-omniscient-digital): Side-by-side on price ($99 audit vs engagements from $120,000/year), client stage and approach, with sources.
@@ -55,7 +56,7 @@ First meaningful movement typically shows within 60 to 90 days.
 - [AI Shortlist Scorecard](https://postsearchlabs.com/scorecard): A free 12-question self-audit that scores how ready a startup is to be recommended by AI and lists the top fixes.
 - [Why AI search matters](https://postsearchlabs.com/why): What changed for software buyers, what it costs a startup to be left out, and the survey numbers behind it.
 - [FAQ](https://postsearchlabs.com/faq): Answers on GEO versus SEO, engines covered, measurement, timelines, guarantees and how we work with a client's team.
-- [About PostSearchLabs](https://postsearchlabs.com/about): Who we are, why we focus only on B2B SaaS and AI startups, what we do, how we work, and our founder, Ayan Chakraborty.
+- [About PostSearchLabs](https://postsearchlabs.com/about): Who we are, why we focus only on SaaS startups, what we do, how we work, and our founder, Ayan Chakraborty.
 
 ## Elsewhere
 
