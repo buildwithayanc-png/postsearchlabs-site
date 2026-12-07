@@ -1093,3 +1093,11 @@ html.gh-top .gh:not(.is-open)::before { opacity: 0; }
 /* PayPal step inside the free check card */
 .check__paypal { min-height: 104px; padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line); }
 .check__pane[data-state="pay"], .check__pane[data-state="paid"] { outline: none; }
+
+/* Home hero H1 (2026-12-07): two clean lines on desktop, "GEO for SaaS startups:" then the
+   accent line, instead of the 15–16ch box breaking it into three uneven lines. */
+.hero h1.h1-split { max-width: 22ch; text-wrap: balance; }
+.h1-split > span { display: block; }
+@media (max-width: 640px) {
+  .hero h1.h1-split { max-width: 13ch; }
+}
